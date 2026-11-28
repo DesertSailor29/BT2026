@@ -4,6 +4,20 @@ Unattended sessions on UCloud (`autopilot/supervisor.sh`, handoff `autopilot/MIS
 session saw, what it decided, reasons, assumptions, alternatives, what it started. The final session writes a
 summary for the user at the top.
 
+### s48 2026-11-28 22:50, event job_finished (L3_sizeSmall_rep2)
+Saw: gpu `L3_sizeSmall_rep2` exit 0 after 7.06 h (`$PROJ/logs/L3_sizeSmall_rep2_20261128_153926.log`; the 3 "error"
+lines are table text). D104 f7, 1000 epochs, real val Dice liver 0.847 / tumour 0.117, 111/111 test predictions.
+**Test 111 tumour Dice 0.117 vs baseline 0.303: −0.186 [−0.255, −0.120] p 6e-6** (sizeSmall f4 0.106: runs differ
+0.011); liver 0.878; lesion recall 0.298 (>= 1 ml 0.500); FP pieces/case 11.3, FP ml/case 1.2; thesis 40 −0.173
+[−0.286, −0.058]. Confirms s39: training on small synthetic tumours only misses real lesions of every size.
+Decision: gpu: nothing (no further arm fits: a 7-h arm would end ~05:50, past the 05:20 deadline; no declared
+candidate). cpu **`L3_final_eval`**: `size_eval.py --workers 12` (all size arms on 2 runs), then `phase_eval.py`
+(phase table with sizeSmall_rep2). Next session (its end, ~10 min): numbers into notes, final summary early, `ap stop`.
+Reasons: MISSION L3 / L1c / "if everything is done, write the final summary early and ap stop".
+Assumptions: size_eval takes ~5 min as in s43/s44; phase_eval seconds.
+Alternatives considered: running both inside this session (they are work jobs; rules say detached + logged).
+Started: cpu `L3_final_eval` (log in the NOTES Log).
+
 ### s47 2026-11-28 20:20, event job_finished (L1c_phase)
 Saw: cpu `L1c_phase` exit 0 after 1.15 h (`$PROJ/logs/L1c_phase_20261128_190619.log`, 0 error lines; only torch
 FutureWarnings): 111/111 cases segmented, `reports/data/test_eval_liver/phase/` (phase.csv, summary.md). Real test
