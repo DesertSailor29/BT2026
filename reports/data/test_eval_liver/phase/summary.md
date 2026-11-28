@@ -8,8 +8,8 @@ Aorta HU p5 / median / p95: 106 / 143 / 206; portal vein: 121 / 156 / 224.
 
 | phase | cases | median tumour ml | baseline saved / ccPost | ccAucRepair saved / ccPost | sizeLarge saved / ccPost | sizeRand saved / ccPost | sizeSmall saved / ccPost |
 |---|---|---|---|---|---|---|---|
-| arterial | 3 | 1.1 | 0.166 / 0.175 | 0.171 / 0.172 | 0.166 / 0.167 | 0.253 / 0.254 | 0.019 / 0.019 |
-| portal venous | 45 | 22.4 | 0.332 / 0.383 | 0.392 / 0.396 | 0.426 / 0.432 | 0.412 / 0.416 | 0.068 / 0.068 |
-| late | 63 | 7.8 | 0.288 / 0.389 | 0.403 / 0.419 | 0.430 / 0.453 | 0.417 / 0.434 | 0.138 / 0.140 |
+| arterial | 3 | 1.1 | 0.166 / 0.175 | 0.171 / 0.172 | 0.166 / 0.167 | 0.253 / 0.254 | 0.015 / 0.015 |
+| portal venous | 45 | 22.4 | 0.332 / 0.383 | 0.392 / 0.396 | 0.426 / 0.432 | 0.412 / 0.416 | 0.077 / 0.078 |
+| late | 63 | 7.8 | 0.288 / 0.389 | 0.403 / 0.419 | 0.430 / 0.453 | 0.417 / 0.434 | 0.141 / 0.143 |
 
 Small phase groups: read as a description, not as a test. Tumour burden differs between phases (column 3) and drives Dice (L1), so a phase difference here is not a phase effect.

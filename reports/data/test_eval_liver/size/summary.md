@@ -8,7 +8,7 @@ Exploratory. Comparisons declared in autopilot/MISSION.md L3 (2026-11-26) before
 | ccAucRepair | ccAucRepair (104:0), ccAucRepair_rep2 (104:1) |
 | sizeLarge | ccAucRepair_sizeLarge (104:2), ccAucRepair_sizeLarge_rep2 (104:5) |
 | sizeRand | ccAucRepair_sizeRand (104:3), ccAucRepair_sizeRand_rep2 (104:6) |
-| sizeSmall | ccAucRepair_sizeSmall (104:4) |
+| sizeSmall | ccAucRepair_sizeSmall (104:4), ccAucRepair_sizeSmall_rep2 (104:7) |
 
 ## 1. Mean per-case tumour Dice (liver Dice, lesion recall, FP pieces / case)
 
@@ -38,8 +38,12 @@ Exploratory. Comparisons declared in autopilot/MISSION.md L3 (2026-11-26) before
 | ccAucRepair_sizeRand | ccPost | 0.4384 | 0.8927 | 0.422 | 6.5 |
 | ccAucRepair_sizeRand_rep2 | none | 0.3952 | 0.8657 | 0.379 | 8.4 |
 | ccAucRepair_sizeRand_rep2 | ccPost | 0.4057 | 0.8824 | 0.377 | 6.5 |
-| **sizeSmall** (mean of 1) | none | 0.1060 | 0.8898 | 0.269 | 8.3 |
-| **sizeSmall** (mean of 1) | ccPost | 0.1074 | 0.9113 | 0.261 | 6.8 |
+| **sizeSmall** (mean of 2) | none | 0.1116 | 0.8841 | 0.283 | 9.8 |
+| **sizeSmall** (mean of 2) | ccPost | 0.1135 | 0.9052 | 0.274 | 7.8 |
+| ccAucRepair_sizeSmall | none | 0.1060 | 0.8898 | 0.269 | 8.3 |
+| ccAucRepair_sizeSmall | ccPost | 0.1074 | 0.9113 | 0.261 | 6.8 |
+| ccAucRepair_sizeSmall_rep2 | none | 0.1171 | 0.8783 | 0.298 | 11.3 |
+| ccAucRepair_sizeSmall_rep2 | ccPost | 0.1196 | 0.8992 | 0.286 | 8.8 |
 
 ## 2. Declared comparisons (per-case tumour Dice, B − A, 95 % bootstrap CI, Wilcoxon p)
 
@@ -47,8 +51,8 @@ Exploratory. Comparisons declared in autopilot/MISSION.md L3 (2026-11-26) before
 |---|---|---|---|---|---|---|---|---|
 | primary | sizeLarge vs sizeRand | 2 / 2 | none | 0.4104 | 0.4211 | +0.0106 [-0.0096, +0.0312] | 0.14 | not met |
 | primary | sizeLarge vs sizeRand | 2 / 2 | ccPost | 0.4221 | 0.4367 | +0.0147 [-0.0056, +0.0355] | 0.058 | not met |
-| secondary | sizeSmall vs sizeRand | 1 / 2 | none | 0.4104 | 0.1060 | -0.3044 [-0.3701, -0.2400] | 7.4e-12 |  |
-| secondary | sizeSmall vs sizeRand | 1 / 2 | ccPost | 0.4221 | 0.1074 | -0.3147 [-0.3798, -0.2504] | 1.6e-12 |  |
+| secondary | sizeSmall vs sizeRand | 2 / 2 | none | 0.4104 | 0.1116 | -0.2989 [-0.3640, -0.2357] | 5.6e-12 |  |
+| secondary | sizeSmall vs sizeRand | 2 / 2 | ccPost | 0.4221 | 0.1135 | -0.3086 [-0.3731, -0.2451] | 1.1e-12 |  |
 | secondary | sizeLarge vs ccAucRepair | 2 / 2 | none | 0.3921 | 0.4211 | +0.0290 [+0.0134, +0.0455] | 0.0006 |  |
 | secondary | sizeLarge vs ccAucRepair | 2 / 2 | ccPost | 0.4032 | 0.4367 | +0.0335 [+0.0171, +0.0509] | 1.6e-05 |  |
 | secondary | sizeLarge vs baseline | 2 / 2 | none | 0.3027 | 0.4211 | +0.1184 [+0.0889, +0.1492] | 1.6e-12 |  |
@@ -57,10 +61,10 @@ Exploratory. Comparisons declared in autopilot/MISSION.md L3 (2026-11-26) before
 | secondary | sizeRand vs ccAucRepair | 2 / 2 | ccPost | 0.4032 | 0.4221 | +0.0188 [+0.0036, +0.0360] | 0.015 |  |
 | secondary | sizeRand vs baseline | 2 / 2 | none | 0.3027 | 0.4104 | +0.1077 [+0.0801, +0.1367] | 1.8e-10 |  |
 | secondary | sizeRand vs baseline | 2 / 2 | ccPost | 0.3810 | 0.4221 | +0.0410 [+0.0222, +0.0611] | 0.00054 |  |
-| secondary | sizeSmall vs ccAucRepair | 1 / 2 | none | 0.3921 | 0.1060 | -0.2860 [-0.3541, -0.2195] | 7.9e-11 |  |
-| secondary | sizeSmall vs ccAucRepair | 1 / 2 | ccPost | 0.4032 | 0.1074 | -0.2959 [-0.3630, -0.2302] | 1.3e-11 |  |
-| secondary | sizeSmall vs baseline | 1 / 2 | none | 0.3027 | 0.1060 | -0.1967 [-0.2661, -0.1299] | 1.1e-06 |  |
-| secondary | sizeSmall vs baseline | 1 / 2 | ccPost | 0.3810 | 0.1074 | -0.2737 [-0.3419, -0.2066] | 4.5e-10 |  |
+| secondary | sizeSmall vs ccAucRepair | 2 / 2 | none | 0.3921 | 0.1116 | -0.2805 [-0.3471, -0.2152] | 9.5e-11 |  |
+| secondary | sizeSmall vs ccAucRepair | 2 / 2 | ccPost | 0.4032 | 0.1135 | -0.2898 [-0.3557, -0.2253] | 1.2e-11 |  |
+| secondary | sizeSmall vs baseline | 2 / 2 | none | 0.3027 | 0.1116 | -0.1911 [-0.2597, -0.1252] | 2.9e-06 |  |
+| secondary | sizeSmall vs baseline | 2 / 2 | ccPost | 0.3810 | 0.1135 | -0.2676 [-0.3355, -0.2010] | 6e-10 |  |
 
 Single size runs vs the baseline (descriptive; runs of the same arm varied 0.02-0.04 before):
 
@@ -76,6 +80,8 @@ Single size runs vs the baseline (descriptive; runs of the same arm varied 0.02-
 | ccAucRepair_sizeRand_rep2 (104:6) | ccPost | 0.3810 | 0.4057 | +0.0246 [+0.0017, +0.0485] | 0.18 |
 | ccAucRepair_sizeSmall (104:4) | none | 0.3027 | 0.1060 | -0.1967 [-0.2661, -0.1299] | 1.1e-06 |
 | ccAucRepair_sizeSmall (104:4) | ccPost | 0.3810 | 0.1074 | -0.2737 [-0.3419, -0.2066] | 4.5e-10 |
+| ccAucRepair_sizeSmall_rep2 (104:7) | none | 0.3027 | 0.1171 | -0.1856 [-0.2545, -0.1197] | 6.1e-06 |
+| ccAucRepair_sizeSmall_rep2 (104:7) | ccPost | 0.3810 | 0.1196 | -0.2615 [-0.3296, -0.1945] | 7.5e-10 |
 
 ## 3. Lesion recall / mean coverage by real lesion size (per group: per-lesion share of its runs)
 
@@ -98,7 +104,11 @@ Single size runs vs the baseline (descriptive; runs of the same arm varied 0.02-
 | ccAucRepair_sizeRand | ccPost | 0.02 / 0.01 | 0.25 / 0.18 | 0.67 / 0.47 | 0.97 / 0.71 | 0.82 / 0.56 |
 | ccAucRepair_sizeRand_rep2 | none | 0.02 / 0.01 | 0.21 / 0.12 | 0.60 / 0.38 | 0.92 / 0.64 | 0.82 / 0.54 |
 | ccAucRepair_sizeRand_rep2 | ccPost | 0.02 / 0.01 | 0.20 / 0.12 | 0.60 / 0.38 | 0.92 / 0.64 | 0.77 / 0.54 |
-| **sizeSmall** | none | 0.02 / 0.01 | 0.21 / 0.12 | 0.38 / 0.15 | 0.45 / 0.01 | 0.77 / 0.00 |
-| **sizeSmall** | ccPost | 0.02 / 0.01 | 0.21 / 0.12 | 0.38 / 0.15 | 0.41 / 0.01 | 0.68 / 0.00 |
+| **sizeSmall** | none | 0.01 / 0.01 | 0.21 / 0.12 | 0.43 / 0.16 | 0.45 / 0.01 | 0.77 / 0.00 |
+| **sizeSmall** | ccPost | 0.01 / 0.01 | 0.21 / 0.12 | 0.42 / 0.16 | 0.42 / 0.01 | 0.68 / 0.00 |
+| ccAucRepair_sizeSmall | none | 0.02 / 0.01 | 0.21 / 0.12 | 0.38 / 0.15 | 0.45 / 0.01 | 0.77 / 0.00 |
+| ccAucRepair_sizeSmall | ccPost | 0.02 / 0.01 | 0.21 / 0.12 | 0.38 / 0.15 | 0.41 / 0.01 | 0.68 / 0.00 |
+| ccAucRepair_sizeSmall_rep2 | none | 0.01 / 0.01 | 0.21 / 0.12 | 0.48 / 0.17 | 0.45 / 0.01 | 0.77 / 0.00 |
+| ccAucRepair_sizeSmall_rep2 | ccPost | 0.01 / 0.01 | 0.20 / 0.12 | 0.47 / 0.17 | 0.43 / 0.01 | 0.68 / 0.00 |
 
 Declared (MISSION.md L3, 2026-11-26): "large tumours help" if sizeLarge − sizeRand > +0.01 with the CI above 0, on 2 runs each; everything else is secondary / descriptive.

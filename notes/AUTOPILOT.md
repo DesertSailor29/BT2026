@@ -4,6 +4,79 @@ Unattended sessions on UCloud (`autopilot/supervisor.sh`, handoff `autopilot/MIS
 session saw, what it decided, reasons, assumptions, alternatives, what it started. The final session writes a
 summary for the user at the top.
 
+## Final summary for the user (s49, 2026-11-28 23:10; written early, all declared work done, `ap stop` after it)
+
+Everything is exploratory. Test = 111 LiTS / 238 MSD07, per-case tumour Dice, baseline = mean of the two `all` runs
+(liver 0.303, pancreas 0.177), 95 % paired bootstrap CI. Test was never used to choose; every test comparison was
+declared in this journal before its result. Logs: `$PROJ/logs/<job>_<date>.log` (each entry below names its log).
+
+**1. Working thesis (pre vs post): holds on both organs, on 2-run means.**
+- Liver one-organ rule: ccRepair (labels) vs baseline+ccPost (predictions) −0.006 [−0.017, +0.003], equivalent
+  within ±0.02 (s11). Position rule: posRepair (2 runs) vs baseline+pos −0.010 [−0.023, +0.002] (s23; lower bound
+  just misses ±0.02).
+- Pancreas minLes: minLesRepair (2 runs) vs baseline+minLes +0.005 [−0.008, +0.017], equivalent (s25).
+- Single pre-arm runs mislead both ways (posRepair runs 0.291 / 0.320, minLesRepair 0.169 / 0.206): repaired-label
+  arms vary 0.03-0.04 between runs, baselines only 0.004 (liver, 3 runs) / 0.018 (pancreas, 3 runs) (s26, s30).
+**2. Anatomical vs control rules on the predictions.**
+- Liver (s9): tumTouch +0.063 [+0.046, +0.081] and pos +0.013 confirmed, tissueVal +0.009 not; nothing adds to ccPost
+  (+0.078). A matched random piece removal hurts (−0.19), so the gain is anatomy (disconnected FP pieces). But a generic
+  opening (open1 +0.011) equals pos on tumour Dice.
+- Liver probability rules (L2, s32, val): none adds to ccPost → nothing frozen, no test.
+- Pancreas: ccPost hurts (−0.02 / −0.03, s2: fragmented gland). Confirmed (s14): grow0.1+minLes / +tumNear10 /
+  +pos+minLes +0.020 / +0.020 / +0.021, gland Dice +0.05; but the plain threshold 0.1 gives the same gain, so the
+  anatomy adds nothing: it is a calibration fix plus small-piece removal. pos+minLes not confirmed (+0.007).
+- Label counts (s10, s15): liver tumTouch changes 598 labels (its pre twin = ccRepair), pos 84; pancreas minLes 131,
+  pos 5 (the generator already obeys it).
+**3. Image gap, not filters, limits pancreas.** thickSlice −0.016 [−0.030, −0.002] (s12; gland +0.03 on thick-slice
+  scans only). Liver contrast phase (L1c, s47): real test all contrast-enhanced (0 non-contrast / 3 arterial / 45 PV /
+  63 late), MAISI pool mostly non-contrast (612 / 45 / 2 / 340) → a likely second appearance gap (descriptive).
+**4. Liver extension.**
+- L1 (s29): the misses are small lesions (recall 0.1-1 ml ~0.2, 1-10 ml ~0.65, ≥ 10 ml ~0.95). ccPost's gain is FP
+  removal in small/medium-burden cases. 3-run vote +0.009 [+0.006, +0.012] → below the +0.01 bar, not met.
+- L3 tumour-size arms (subsets of the 999 ccAucRepair labels, ~590 volumes each, 2 runs each; `reports/data/test_eval_liver/size/`):
+  sizeLarge 0.421 (runs 0.419 / 0.423), sizeRand 0.410 (0.426 / 0.395), sizeSmall 0.112 (0.106 / 0.117).
+  **Declared primary Large − Rand +0.011 [−0.010, +0.031] (ccPost +0.015 [−0.006, +0.036]) → not met**: no evidence
+  that large tumours help beyond a random subset. sizeSmall −0.191 vs baseline: it covers almost none of the large
+  lesions (10-100 ml coverage 0.01 vs 0.70).
+  Hint, not declared: both 590-volume subsets beat the full 999 ccAucRepair (Large +0.029 [+0.013, +0.046], Rand
+  +0.018 [+0.003, +0.035]). Caveats: Rand's runs differ 0.031, and the subsets hold 30 % tumour-free volumes against
+  18 % in the full set. This is the user's follow-up E1-E4 (BACKLOG).
+  sizeLarge has far fewer FP pieces (2.6 / case vs 8.9 for Rand, 10.8 for ccAucRepair) at the same lesion recall.
+
+**What failed / caveats:**
+- s28: the L1 run list was wrong. 101:2 is ccReject, not all_rep3. Fixed, re-run, criterion unchanged.
+- s32: L2 test probabilities killed at 55/111 (fold 0). Partial files are left in D101 f0 (`--continue_prediction` can finish them).
+- lits_091 empty/empty → nan convention (s44), so one size row shows nan.
+- Pancreas run noise (0.018) makes the 0.01 floor tight there.
+
+**Decisions to check:**
+- L2 froze an empty set, judging against ccPost as the reference.
+- s26: a 3rd pancreas baseline was run instead of stopping early.
+- s45-s47: L1c was run on the CPU.
+- s48: no further arm, because a 7-h arm would have ended after the deadline.
+
+**Recommended next steps:**
+- Review and merge branch `autopilot`.
+- Put the pre ≈ post result (2-run means, both organs) and the anatomy vs random/opening controls in the paper story.
+- Decide E1-E4 ("fewer volumes beat 999": control the tumour-free share, ≥ 3 runs).
+- Contrast-phase gap: MAISI cannot be told the phase. Options: HU/contrast augmentation, or report it as a limitation.
+- Pancreas: an appearance problem (fat, lobulation), not a filter problem.
+- Rebuild report 4 / the deck with the L3 + autopilot numbers.
+
+**State at stop:** no jobs running (gpu and cpu idle since 22:55). **The UCloud job can be stopped now.**
+
+### s49 2026-11-28 23:10, event job_finished (L3_final_eval)
+Saw: cpu `L3_final_eval` exit 0 after 0.19 h (`$PROJ/logs/L3_final_eval_20261128_224429.log`; the 1 "error" line is
+table text). size/summary.md now with both sizeSmall runs: sizeSmall (0.112) vs baseline −0.191 [−0.260, −0.125],
+vs sizeRand −0.299, vs ccAucRepair −0.281; primary Large − Rand unchanged +0.011 [−0.010, +0.031] (not met).
+phase/summary.md: sizeSmall per phase arterial 0.015 / PV 0.077 / late 0.141.
+Decision: no new jobs on either lane; final summary written early (above); `ap stop`.
+Reasons: MISSION "if everything worth doing is done before the deadline, write the final summary early and ap stop";
+no declared work left, and no GPU arm fits before 05:20 (s48).
+Assumptions: none new.
+Alternatives considered: a follow-up E1 subset run (does not fit in 6.4 h with test; not declared; user's choice).
+Started: nothing.
+
 ### s48 2026-11-28 22:50, event job_finished (L3_sizeSmall_rep2)
 Saw: gpu `L3_sizeSmall_rep2` exit 0 after 7.06 h (`$PROJ/logs/L3_sizeSmall_rep2_20261128_153926.log`; the 3 "error"
 lines are table text). D104 f7, 1000 epochs, real val Dice liver 0.847 / tumour 0.117, 111/111 test predictions.
