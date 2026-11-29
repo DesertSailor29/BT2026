@@ -4,6 +4,7 @@ The newest few entries live in `NOTES.md` "## Log" (scripts such as `run_queue.p
 When that section passes ~6 entries, move the older ones to the top of the list below. Read this file only when the
 history of something is needed (grep it).
 
+- 2026-11-28 19:06 (UCloud autopilot s46): TotalSegmentator install ok (1.4 GB weights, 22 s/case on CPU). Started cpu `L1c_phase` (`$PROJ/logs/L1c_phase_20261128_190619.log`; new `nnunet/phase_segment.sh` + `phase_eval.py`, descriptive). gpu Small_rep2 healthy, ETA 20:34 / test ~21:20.
 - 2026-11-28 19:00 (UCloud autopilot s45): gpu Small_rep2 healthy (epoch 666, train ETA 20:34, test ~21:20). Started cpu `L1c_ts_install` (`$PROJ/logs/L1c_ts_install_20261128_190107.log`: venv-ts + TotalSegmentator weights, no GPU) so L1c can use the idle gpu after 21:20.
 - 2026-11-28 17:55 (UCloud, user session): user wants to prove "590 subsets > full 999 ccAucRepair" (s44 hint);
   E1-E4 design (incl. confounds: run noise ≈ gap, tumour-free share 30 % vs 18 %) parked in BACKLOG, Next steps 3.
