@@ -4,6 +4,8 @@ The newest few entries live in `NOTES.md` "## Log" (scripts such as `run_queue.p
 When that section passes ~6 entries, move the older ones to the top of the list below. Read this file only when the
 history of something is needed (grep it).
 
+- 2026-11-28 17:55 (UCloud, user session): user wants to prove "590 subsets > full 999 ccAucRepair" (s44 hint);
+  E1-E4 design (incl. confounds: run noise ≈ gap, tumour-free share 30 % vs 18 %) parked in BACKLOG, Next steps 3.
 - 2026-11-28 15:50 (UCloud autopilot s44): cpu L3_size_eval done (exit 0): final primary sizeLarge (2) − sizeRand (2) +0.011 [−0.010, +0.031] p 0.14 saved / +0.015 [−0.006, +0.036] p 0.058 ccPost → not met; both subsets > ccAucRepair (+0.029 / +0.018). gpu Small_rep2 epoch 13, ETA 20:29. Nothing new started; wake 19:00.
 - 2026-11-28 15:45 (UCloud autopilot s43): gpu L3_sizeRand_rep2 done (exit 0; D104 f6, val tumour 0.348): test tumour 0.395 vs baseline 0.303, +0.093 [+0.063, +0.124]; sizeRand runs 0.426/0.395. Started gpu `L3_sizeSmall_rep2` (`$PROJ/logs/L3_sizeSmall_rep2_20261128_153926.log`, last arm, declared default), cpu `L3_size_eval` (`$PROJ/logs/L3_size_eval_20261128_153926.log`).
 - 2026-11-28 08:40 (UCloud autopilot s42): cpu L3_size_eval done (exit 0): primary sizeLarge (2 runs) − sizeRand (1) −0.005 [−0.021, +0.012] saved / −0.002 ccPost (not met yet); sizeLarge vs ccAucRepair +0.029 [+0.013, +0.046]. gpu Rand_rep2 epoch 13, train ETA 13:26. Nothing new started.

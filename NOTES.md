@@ -80,10 +80,9 @@ Loaded every session (via CLAUDE.md): keep it short and true. Everything else is
   claude.ai/artifact/DARpa2rdB7a6fYBsu5PBbv.
 
 ## Log
+- 2026-11-29 18:30 (UCloud, new CPU session): previous GPU job ended after the autopilot stop (last write 22:57 on 11-28, no jobs were running) → nothing interrupted; all results on `origin/autopilot`; 14 per-case/per-volume CSVs (gitignored `*.csv`) only in `$PROJ`, not committed.
 - 2026-11-28 23:10 (UCloud autopilot s49): cpu L3_final_eval done (exit 0): sizeSmall 2 runs 0.112, −0.191 vs baseline; primary Large − Rand +0.011 [−0.010, +0.031] unchanged (not met). Final summary written early (top of `notes/AUTOPILOT.md`), `ap stop`; no jobs running → UCloud session can be stopped.
 - 2026-11-28 22:50 (UCloud autopilot s48): gpu L3_sizeSmall_rep2 done (exit 0; D104 f7, val tumour 0.117): test tumour 0.117 vs baseline 0.303, −0.186 [−0.255, −0.120]; sizeSmall runs 0.106/0.117. Started cpu `L3_final_eval` (`$PROJ/logs/L3_final_eval_20261128_224429.log`: size_eval + phase_eval). GPU idle, nothing left for it.
 - 2026-11-28 20:20 (UCloud autopilot s47): cpu L1c_phase done (exit 0, 111/111): test aorta median 143 HU (pool 94); phase test 0 NC / 3 art / 45 PV / 63 late vs pool 612 / 45 / 2 / 340 → contrast-phase gap (descriptive). gpu Small_rep2 epoch ~920, test ~21:20. Nothing new started.
 - 2026-11-28 19:06 (UCloud autopilot s46): TotalSegmentator install ok (1.4 GB weights, 22 s/case on CPU). Started cpu `L1c_phase` (`$PROJ/logs/L1c_phase_20261128_190619.log`; new `nnunet/phase_segment.sh` + `phase_eval.py`, descriptive). gpu Small_rep2 healthy, ETA 20:34 / test ~21:20.
 - 2026-11-28 19:00 (UCloud autopilot s45): gpu Small_rep2 healthy (epoch 666, train ETA 20:34, test ~21:20). Started cpu `L1c_ts_install` (`$PROJ/logs/L1c_ts_install_20261128_190107.log`: venv-ts + TotalSegmentator weights, no GPU) so L1c can use the idle gpu after 21:20.
-- 2026-11-28 17:55 (UCloud, user session): user wants to prove "590 subsets > full 999 ccAucRepair" (s44 hint);
-  E1-E4 design (incl. confounds: run noise ≈ gap, tumour-free share 30 % vs 18 %) parked in BACKLOG, Next steps 3.
