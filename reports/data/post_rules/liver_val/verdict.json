@@ -1,0 +1,164 @@
+{
+ "none": {
+  "gain_f0": 0.0,
+  "gain_f1": 0.0,
+  "lost": 0,
+  "promising": false
+ },
+ "ccPost": {
+  "gain_f0": 0.09726605993342279,
+  "gain_f1": 0.11316715929994123,
+  "lost": 4,
+  "promising": true
+ },
+ "ccTol5": {
+  "gain_f0": 0.09664561700920844,
+  "gain_f1": 0.10681500725769862,
+  "lost": 2,
+  "promising": true
+ },
+ "ccTol10": {
+  "gain_f0": 0.09616752427504974,
+  "gain_f1": 0.10583243169551859,
+  "lost": 1,
+  "promising": true
+ },
+ "ccTol20": {
+  "gain_f0": 0.09214211431160356,
+  "gain_f1": 0.09220425555389353,
+  "lost": 0,
+  "promising": true
+ },
+ "ccK2": {
+  "gain_f0": 0.09575367127250986,
+  "gain_f1": 0.10880721019390172,
+  "lost": 4,
+  "promising": true
+ },
+ "ccK3": {
+  "gain_f0": 0.09079349164821673,
+  "gain_f1": 0.10898005070697744,
+  "lost": 3,
+  "promising": true
+ },
+ "tumTouch": {
+  "gain_f0": 0.08402342026922933,
+  "gain_f1": 0.09657869070815664,
+  "lost": 2,
+  "promising": true
+ },
+ "tumNear10": {
+  "gain_f0": 0.08260503109774812,
+  "gain_f1": 0.0760649984762474,
+  "lost": 0,
+  "promising": true
+ },
+ "tissueTxt": {
+  "gain_f0": 0.007210973265412019,
+  "gain_f1": 0.009049680500142893,
+  "lost": 0,
+  "promising": false
+ },
+ "tissueVal": {
+  "gain_f0": 0.017778454459524855,
+  "gain_f1": 0.01992268643545691,
+  "lost": 0,
+  "promising": true
+ },
+ "minLes": {
+  "gain_f0": 0.0,
+  "gain_f1": 0.0,
+  "lost": 0,
+  "promising": false
+ },
+ "minLes0.5": {
+  "gain_f0": 0.019139901880523565,
+  "gain_f1": 0.009139701378709888,
+  "lost": 22,
+  "promising": false
+ },
+ "minLes1.75": {
+  "gain_f0": 0.00011054162733767036,
+  "gain_f1": 7.350840475352256e-05,
+  "lost": 2,
+  "promising": false
+ },
+ "minLes+tumNear10": {
+  "gain_f0": 0.08260503109774812,
+  "gain_f1": 0.0760649984762474,
+  "lost": 0,
+  "promising": true
+ },
+ "pos": {
+  "gain_f0": 0.02703102422811813,
+  "gain_f1": 0.023738262310303602,
+  "lost": 0,
+  "promising": true
+ },
+ "pos+minLes": {
+  "gain_f0": 0.02703102422811813,
+  "gain_f1": 0.023738262310303602,
+  "lost": 0,
+  "promising": true
+ },
+ "rand_ccPost": {
+  "gain_f0": -0.22583169209932247,
+  "gain_f1": -0.18984625427889892,
+  "lost": 86,
+  "promising": false
+ },
+ "rand_ccTol10": {
+  "gain_f0": -0.24054071414113576,
+  "gain_f1": -0.22402880302325281,
+  "lost": 95,
+  "promising": false
+ },
+ "rand_tumTouch": {
+  "gain_f0": -0.2471786787082983,
+  "gain_f1": -0.18183392711651816,
+  "lost": 86,
+  "promising": false
+ },
+ "rand_minLes": {
+  "gain_f0": 0.0,
+  "gain_f1": 0.0,
+  "lost": 0,
+  "promising": false
+ },
+ "rand_pos": {
+  "gain_f0": -0.05712358974668906,
+  "gain_f1": -0.06346445322718382,
+  "lost": 29,
+  "promising": false
+ },
+ "open1": {
+  "gain_f0": 0.008680472874247355,
+  "gain_f1": 0.006098604595601122,
+  "lost": 2,
+  "promising": false
+ },
+ "dilate1": {
+  "gain_f0": -0.04384942341076771,
+  "gain_f1": -0.041215841777512634,
+  "lost": 0,
+  "promising": false
+ },
+ "ccPost+minLes": {
+  "gain_f0": 0.09726605993342279,
+  "gain_f1": 0.11316715929994123,
+  "lost": 4,
+  "promising": true
+ },
+ "ccPost+pos": {
+  "gain_f0": 0.09726605993342279,
+  "gain_f1": 0.11316715929994123,
+  "lost": 4,
+  "promising": true
+ },
+ "ccPost+tissueTxt": {
+  "gain_f0": 0.09693254259222728,
+  "gain_f1": 0.1130444188731778,
+  "lost": 4,
+  "promising": true
+ }
+}

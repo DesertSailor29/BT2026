@@ -26,23 +26,27 @@ Loaded every session (via CLAUDE.md): keep it short and true. Everything else is
   (26 % of real test, 2 % of synthetic; gland Dice 0.15 vs 0.30) and 5 mm slices (0.16 vs 0.30); synthetic glands
   are smooth, unlobulated, in uniform grey tissue → an image-appearance gap a volume filter cannot fix.
   All committed (runner, eval summary + per-case CSVs in `reports/data/test_eval_pancreas/`, figures).
-- **Autopilot built (2026-11-24, VM, not yet started)**: `autopilot/supervisor.sh` (gpu + cpu lane) wakes a new
-  headless Claude session whenever a watched job ends; handoff + plan `autopilot/MISSION.md`, journal
-  `notes/AUTOPILOT.md`, how-to GUIDE "Optional: autopilot". Direction (user): anatomical rules on the predictions
-  first (pancreas ccPost/ccAucPost, then explore on val, freeze, test once), pre-training arms only for confirmed rules;
-  GPU meanwhile val probabilities + `thickSlice` (D112, `nnunet/build_thick_dataset.py`). Runs until Fri 27 Nov.
-  Fake-tested on the VM; autopilot work goes to branch `autopilot`.
+- **Pancreas ccPost hurts** (A1, test 238): tumour Dice 0.183 → 0.163 / 0.172 → 0.139, lesion recall 0.55 → 0.35
+  (fragmented predicted gland); ccAucPost adds nothing. Numbers `notes/RESULTS.md`.
+- **Autopilot finished 2026-11-28 23:10 (s49, stopped early, all declared work done; no jobs running)**: final
+  summary at the top of `notes/AUTOPILOT.md` (merged into main). Key: pre ≈ post on both organs on 2-run means
+  (liver ccRepair vs baseline+ccPost −0.006 equivalent; pancreas minLesRepair vs +minLes +0.005 equivalent); liver
+  tumTouch/pos on predictions confirmed, nothing adds to ccPost, L2 probability rules null; pancreas gain = threshold
+  0.1 + small-piece removal (+0.02, anatomy adds nothing), thickSlice −0.016; L3 size arms (2 runs each): Large 0.421,
+  Rand 0.410, Small 0.112 → primary Large − Rand +0.011 [−0.010, +0.031] not met; both subsets > full ccAucRepair
+  (hint → E1-E4); L1c contrast-phase gap (test all contrast-enhanced, pool mostly non-contrast). Ledger
+  `reports/data/post_rules/ledger.md`; size/phase `reports/data/test_eval_liver/{size,phase}/`; MISSION `autopilot/MISSION.md`.
 ## Next steps
-0. **Autopilot**: smoke test passed on UCloud 2026-11-24 18:56; next the real start (GUIDE "Optional: autopilot" step 5,
-   `--until '2026-11-27 07:00'`, UCloud job time limit must cover it).
-   Friday: review branch `autopilot` (`notes/AUTOPILOT.md` summary on top), then merge into main.
+0. **Autopilot done** (s49), merged into main 2026-11-29: review its results (summary on top of `notes/AUTOPILOT.md`).
 1. **Supervisor deck built** (`Research/5 - Liver filter arms - supervisor slides.pptx`, VM only; 13 main + 8 backup
    slides, speaker notes): user reviews it in PowerPoint, then present. Rebuild: `reports/slides/make_assets.py <dir>`
    (charts + CT crops, scratchpad venv) → `NODE_PATH=… node reports/slides/build_deck.js <dir> <out.pptx>
    <pptx skill>/scripts/apply_theme.js`; needs `nodejs npm libreoffice-impress` (installed on the VM 2026-11-16).
 2. **Pancreas baseline done + diagnosed**: discuss with the user (and supervisor) the appearance gap (fat, lobulation,
    thick slices) and options (thick-slice/blur augmentation, MAISI fatty glands, real data) vs training filter arms.
-3. Add the checkpoint_best results to report 4 (`reports/liver_results/build.py`; rep2 is in since 2026-11-16).
+3. **Follow-up "fewer synthetic volumes beat all 999"** (user, 2026-11-28, parked for later): design E1-E4 in
+   `notes/BACKLOG.md` (top entry); user decides scope / autopilot / supervisor first, then write a declared plan.
+4. Add the checkpoint_best results to report 4 (`reports/liver_results/build.py`; rep2 is in since 2026-11-16).
    Builds need a venv with pandas/matplotlib/Pillow (Kali VM has none; one-off venv in the session scratchpad).
 
 ## Decisions in force (full records + reasons: `notes/DECISIONS.md`)
@@ -75,7 +79,9 @@ Loaded every session (via CLAUDE.md): keep it short and true. Everything else is
   claude.ai/artifact/DARpa2rdB7a6fYBsu5PBbv.
 
 ## Log
-- 2026-11-24 18:57 (UCloud): Per user ran the autopilot smoke test (`supervisor.sh --smoke`, log `/work/Research/logs/autopilot_smoke_20261124_185556.log`): session 1 rc 0 (ap status ok, smoke job started on gpu lane, push dry-run ok → would create branch `autopilot`, B200 listed), session 2 woke on job end, rc 0, `STOP: smoke-ok`. Repo back on main, GPU idle.
-- 2026-11-24 18:30 (kali): Per user, plan revised: ccReject dropped; Phase A = anatomical rules on predictions (val screen + controls + ledger, frozen test confirmation), B = pre arms only for winners; supervisor got gpu/cpu lanes; `predict_val_probs.sh`, generic `pancreas_arm.sh <arm> <id> ...`. Until Fri 27 Nov. Committed + pushed (187a38e).
-- 2026-11-24 17:55 (kali): Per user: autopilot for ~2 days unattended B200 (supervisor + `ap` helper + MISSION plan + journal), E1 builder `build_thick_dataset.py` (D112) + runner `pancreas_arm.sh`; fake-tested (tiny volumes; fake `claude` end to end). Decisions with reasons in `notes/AUTOPILOT.md` s0. Uncommitted.
-- 2026-11-18 15:15 (UCloud): Per user committed + pushed everything: `pancreas_all.sh` (sequential), pancreas eval summary/confusion/per-case CSVs (copied from `$nnUNet_results/test_eval_pancreas`, CSVs force-added like liver), progress + training curves, case diagnostics CSVs. Working tree clean; GPU idle, session can be stopped.
+- 2026-11-29 18:40 (UCloud): Per user force-added the 14 autopilot CSVs (post_rules, size, phase, failure) and merged `autopilot` into main (NOTES conflict: kept autopilot version, smoke-test log line moved to `notes/LOG.md`).
+- 2026-11-29 18:30 (UCloud, new CPU session): previous GPU job ended after the autopilot stop (last write 22:57 on 11-28, no jobs were running) → nothing interrupted; all results on `origin/autopilot`; 14 per-case/per-volume CSVs (gitignored `*.csv`) only in `$PROJ`, not committed.
+- 2026-11-28 23:10 (UCloud autopilot s49): cpu L3_final_eval done (exit 0): sizeSmall 2 runs 0.112, −0.191 vs baseline; primary Large − Rand +0.011 [−0.010, +0.031] unchanged (not met). Final summary written early (top of `notes/AUTOPILOT.md`), `ap stop`; no jobs running → UCloud session can be stopped.
+- 2026-11-28 22:50 (UCloud autopilot s48): gpu L3_sizeSmall_rep2 done (exit 0; D104 f7, val tumour 0.117): test tumour 0.117 vs baseline 0.303, −0.186 [−0.255, −0.120]; sizeSmall runs 0.106/0.117. Started cpu `L3_final_eval` (`$PROJ/logs/L3_final_eval_20261128_224429.log`: size_eval + phase_eval). GPU idle, nothing left for it.
+- 2026-11-28 20:20 (UCloud autopilot s47): cpu L1c_phase done (exit 0, 111/111): test aorta median 143 HU (pool 94); phase test 0 NC / 3 art / 45 PV / 63 late vs pool 612 / 45 / 2 / 340 → contrast-phase gap (descriptive). gpu Small_rep2 epoch ~920, test ~21:20. Nothing new started.
+- 2026-11-28 19:06 (UCloud autopilot s46): TotalSegmentator install ok (1.4 GB weights, 22 s/case on CPU). Started cpu `L1c_phase` (`$PROJ/logs/L1c_phase_20261128_190619.log`; new `nnunet/phase_segment.sh` + `phase_eval.py`, descriptive). gpu Small_rep2 healthy, ETA 20:34 / test ~21:20.
